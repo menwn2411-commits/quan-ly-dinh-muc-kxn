@@ -1,0 +1,9 @@
+KXN | Node.js 24
+Thử trên Windows bằng Chay-thu.cmd. Dữ liệu và tài khoản thử mất khi tắt. Truy cập http://127.0.0.1:3210 và dùng mật khẩu hiện trong cửa sổ lệnh.
+Triển khai trên máy riêng của khoa, chạy một tiến trình node main.mjs trong thư mục ứng dụng. Bỏ biến DEMO. Cấu hình môi trường riêng của dịch vụ
+ADMIN_PASSWORD = mật khẩu khởi tạo admin từ 12 ký tự, gỡ khỏi cấu hình sau lần đầu
+DB = đường dẫn tuyệt đối tới users.sqlite trong thư mục riêng có lưu trữ lâu dài
+GOOGLE_APPLICATION_CREDENTIALS = đường dẫn tuyệt đối tới tệp JSON tài khoản dịch vụ Google, giới hạn quyền đọc cho tiến trình
+SHEET_ID = ID của bản sao dùng để kiểm thử
+Bật Sheets API, chỉ chia sẻ bản thử cho email tài khoản dịch vụ với quyền chỉnh sửa. Không đưa khóa, mật khẩu hoặc SQLite lên GitHub. Dùng reverse proxy HTTPS cùng máy tới 127.0.0.1:3210 ở đường dẫn gốc, chỉ cho mạng khoa truy cập. Giới hạn đăng nhập dùng chung 20 lượt/phút qua proxy.
+Kiểm tra thêm, sửa và Nhật ký trên bản thử. Chỉ đổi SHEET_ID sau khi sao lưu và xác nhận kết quả. Tránh sửa đồng thời trực tiếp trên Sheets. Khóa tài khoản chặn yêu cầu tiếp theo, không thu hồi dữ liệu đã tải hoặc quyền Drive cấp riêng. Tất cả vai trò xem và xuất được dữ liệu.
